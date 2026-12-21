@@ -518,6 +518,21 @@ class TestOptionAttribute:
  7 | value 7 |  value8 |  value9  
 """.strip()  # noqa: W291
 
+    def test_internal_border_preserved_multiline_row(self) -> None:
+        # Regression test for #611: the trailing vertical char was only
+        # removed from the last line of a multi-line row.
+        table = PrettyTable(
+            ["Field 1", "Field 2"], border=False, preserve_internal_border=True
+        )
+        table.add_row(["text 1\ntext 2", "text 3\ntext 4"])
+
+        assert table.get_string().strip() == """
+ Field 1 | Field 2  
+---------+---------
+  text 1 |  text 3  
+  text 2 |  text 4  
+""".strip()  # noqa: W291
+
 
 @pytest.fixture(scope="module")
 def db_cursor() -> Generator[sqlite3.Cursor]:
